@@ -14,7 +14,7 @@ function appendMessage(kind, text, result) {
   entry.className = `entry ${kind}`;
   const meta = document.createElement('span');
   meta.className = 'meta';
-  meta.textContent = result ? `Sonic  /  ${badges[result.method]}` : 'You';
+  meta.textContent = result ? `Chatbot  /  ${badges[result.method]}` : 'You';
   const content = document.createElement('p');
   content.dir = 'auto';
   if (result) content.lang = result.language;
