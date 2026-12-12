@@ -1,0 +1,32 @@
+:root { color-scheme: light; font: 17px/1.5 system-ui, sans-serif; color: #151e32; background: #eff3f9; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.shell { width: min(860px, calc(100% - 34px)); margin: 31px auto 24px; }
+.header { margin: 0 0 22px; }
+.eyebrow { color: #374b80; font-weight: 750; letter-spacing: .15em; font-size: .7rem; margin: 0; }
+h1 { margin: 0; font-size: clamp(2.6rem, 8vw, 4rem); line-height: 1.05; letter-spacing: -.064em; }
+.lede { margin: 6px 0 0; color: #43536f; }
+.chat { border: 1px solid #cfd9ec; border-radius: 19px; background: #fff; box-shadow: 0 14px 40px #2435510e; overflow: hidden; }
+.examples { background: #f7f9fd; border-bottom: 1px solid #e2e8f2; padding: 13px 19px; display: flex; flex-wrap: wrap; align-items: center; gap: 7px; color: #43536f; font-size: .85rem; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid #325cd9; outline-offset: 2px; }
+.example { background: white; border: 1px solid #d5dfef; border-radius: 8px; padding: 4px 10px; color: #293e75; }
+.example:hover { background: #eaf0fd; }
+.messages { list-style: none; margin: 0; padding: 17px 22px; min-height: 240px; max-height: 520px; overflow: auto; display: flex; flex-direction: column; gap: 9px; }
+.messages:empty::before { content: 'Send a message to start the demo.'; color: #586885; margin: auto; }
+.entry { max-width: 92%; border-radius: 11px; padding: 7px 13px 8px; min-width: 110px; }
+.entry p { margin: 1px 0 0; overflow-wrap: anywhere; text-align: start; }
+.own { align-self: flex-end; background: #e8edfc; color: #172a60; }
+.bot { align-self: flex-start; background: #edf5f3; color: #163c35; }
+.meta { display: block; font-size: .66rem; font-weight: 750; letter-spacing: .035em; }
+#composer { display: flex; gap: 9px; padding: 12px 19px; border-top: 1px solid #e2e8f2; }
+#message { flex: 1; min-width: 0; border-radius: 8px; border: 1px solid #cfd9ec; padding: 8px 12px; }
+#send { background: #253c84; color: white; font-weight: 650; border: 0; padding: 8px 16px; border-radius: 8px; }
+#send:hover { background: #192f70; }
+#send:disabled { opacity: .6; cursor: wait; }
+#status { margin: 0; padding: 0 19px; color: #8f2035; }
+#status:not(:empty) { padding-bottom: 12px; }
+footer { color: #4b5b77; margin-top: 12px; font-size: .77rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 500px) { .messages { padding-inline: 12px; } .entry { max-width: 97%; } }
