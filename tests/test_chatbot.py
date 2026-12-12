@@ -64,3 +64,8 @@ def test_cli_runs_from_outside_repo(tmp_path):
         text=True, capture_output=True, check=True, timeout=30,
     )
     assert result.stdout.strip() == "Hi :)"
+
+
+def test_identity_response_uses_current_project_name(bot):
+    assert bot.reply("Who are you?").text == "I'm a bilingual chatbot for service and repair questions."
+    assert bot.reply("What is your name?").text == "I'm the Bilingual intent chatbot."

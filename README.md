@@ -3,7 +3,7 @@
 Live demo: https://huggingface.co/spaces/elsayedelmandoh/bilingual-intent-chatbot — a placeholder page for now; nothing runs there yet.
 
 
-Sonic is a local chatbot for a small set of service and repair questions. You can run it in a browser or a terminal without API keys, retraining, or downloading a model. The repository also preserves the original review-sentiment experiments.
+This is a local chatbot for a small set of service and repair questions. You can run it in a browser or a terminal without API keys, retraining, or downloading a model. The repository also preserves the original review-sentiment experiments.
 
 - [Overview](#overview)
 - [Key Features](#key-features)
@@ -14,7 +14,7 @@ Sonic is a local chatbot for a small set of service and repair questions. You ca
 
 ## Overview
 
-The bundled Keras SavedModel was **trained only on English**. It classifies English messages resembling the training prompts and returns a canned response for the predicted intent. **Arabic is pattern-only**: it matches against `intents_arabic.json` and returns the response paired with the matched question. A message containing Arabic letters takes the Arabic path. If no match qualifies, Sonic replies in the detected language instead of guessing. It is an intent demo, not a general assistant or a substitute for professional repair advice.
+The bundled Keras SavedModel was **trained only on English**. It classifies English messages resembling the training prompts and returns a canned response for the predicted intent. **Arabic is pattern-only**: it matches against `intents_arabic.json` and returns the response paired with the matched question. A message containing Arabic letters takes the Arabic path. If no match qualifies, the chatbot replies in the detected language instead of guessing. It is an intent demo, not a general assistant or a substitute for professional repair advice.
 
 ## Key Features
 
@@ -54,6 +54,12 @@ python -m src.bilingual_chatbot cli --message "كيف أُصلح تسربًا ف
 ![Live web session showing an English model reply, an Arabic pattern reply, and an out-of-scope fallback](docs/images/chat-session.png)
 
 Captured from the running web UI. The prompts were `I need help`, `كيف أُصلح تسربًا في الأنابيب النحاسية؟`, and `What is the capital of Japan?`. The last prompt returned the fallback. This is a sample session, not an accuracy benchmark. The [2023 notebook transcript](docs/media/chat-session-2023-08-22.png) is kept for reference.
+
+### Screen recording
+
+[![Watch the 23-second bilingual chatbot demo](docs/media/demo-poster.png)](docs/media/demo.mp4)
+
+[Watch or download the MP4](docs/media/demo.mp4). The recording shows the local browser UI started with `python -m src.bilingual_chatbot web --port 8103`.
 
 ## Contributing
 

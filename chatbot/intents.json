@@ -64,9 +64,9 @@
         "What are you doing?"
       ],
       "responses": [
-        "I'm Sonic, an Artificial Intelligent bot",
-        "I'm Sonic, your bot assistant",
-        "I'm Sonic, your friend!",
+        "I'm a bilingual chatbot for service and repair questions.",
+        "I can answer some service questions in English and Arabic.",
+        "I'm a chatbot for service and repair questions.",
         "I do what you need in app?"
       ]
     },
@@ -78,9 +78,9 @@
         "whats your name?"
       ],
       "responses": [
-        "You can call me Sonic.",
-        "I'm Sonic!",
-        "Just call me as Sonic"
+        "I'm the Bilingual intent chatbot.",
+        "I'm the Bilingual intent chatbot.",
+        "This project is called Bilingual intent chatbot."
       ]
     },
     {

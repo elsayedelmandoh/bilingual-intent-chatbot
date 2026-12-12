@@ -35,7 +35,7 @@ def main() -> int:
         if message.strip().casefold() == "/quit":
             return 0
         try:
-            print(f"Sonic: {bot.reply(message).text}")
+            print(f"Chatbot: {bot.reply(message).text}")
         except ValueError as exc:
             print(exc)
 
