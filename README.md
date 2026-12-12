@@ -34,9 +34,14 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-There is no hosted demo. The [project page on Hugging Face](https://huggingface.co/spaces/elsayedelmandoh/bilingual-intent-chatbot)
-is a static overview of this repository, not a running chatbot; run it locally with the
-commands below.
+The [browser demo on Hugging Face](https://huggingface.co/spaces/elsayedelmandoh/bilingual-intent-chatbot)
+runs the model in the page itself: TensorFlow.js loads the classifier exported from
+`chatbot/chat_model/`, English questions go through the prompt-match gate and the model,
+and Arabic questions are matched against the Arabic pairs in `chatbot/intents_arabic.json`.
+Inference happens in the browser, with no server, no API key and no GPU. You can also run it
+locally with the commands below.
+
+![The browser demo answering an Arabic question about pipes: intent plumbing, confidence 100%, matched against the Arabic examples](docs/assets/browser-demo-arabic.png)
 
 Start the web UI and open `http://127.0.0.1:8000`. The development server listens only on the local machine.
 
@@ -120,6 +125,7 @@ python -m pytest -q
 | `reviews_analysis/RA.ipynb`, `reviews_analysis/Copy of RA.ipynb` | Review sentiment experiments |
 | `reviews_analysis/RA_lr.ipynb` | Logistic-regression sentiment notebook |
 | `reviews_analysis/amazon-reviews-bidirectional-lstm.ipynb` | Bidirectional LSTM sentiment notebook |
+| `docs/assets/browser-demo-arabic.png` | Screenshot of the browser demo answering an Arabic question |
 
 The sentiment notebooks expect their datasets locally and are separate from the chatbot
 setup. See the [runtime notes](docs/runtime.md) before changing the model or intent data.
