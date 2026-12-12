@@ -1,5 +1,8 @@
 # Bilingual intent chatbot
 
+Live demo: https://huggingface.co/spaces/elsayedelmandoh/bilingual-intent-chatbot — a placeholder page for now; nothing runs there yet.
+
+
 Sonic is a local chatbot for a small set of service and repair questions. You can run it in a browser or a terminal without API keys, retraining, or downloading a model. The repository also preserves the original review-sentiment experiments.
 
 - [Overview](#overview)
