@@ -1,8 +1,5 @@
 # Bilingual intent chatbot
 
-Live demo: https://huggingface.co/spaces/elsayedelmandoh/bilingual-intent-chatbot — a placeholder page for now; nothing runs there yet.
-
-
 This is a local chatbot for a small set of service and repair questions. You can run it in a browser or a terminal without API keys, retraining, or downloading a model. The repository also preserves the original review-sentiment experiments.
 
 - [Overview](#overview)
@@ -14,7 +11,7 @@ This is a local chatbot for a small set of service and repair questions. You can
 
 ## Overview
 
-The bundled Keras SavedModel was **trained only on English**. It classifies English messages resembling the training prompts and returns a canned response for the predicted intent. **Arabic is pattern-only**: it matches against `intents_arabic.json` and returns the response paired with the matched question. A message containing Arabic letters takes the Arabic path. If no match qualifies, the chatbot replies in the detected language instead of guessing. It is an intent demo, not a general assistant or a substitute for professional repair advice.
+The [bundled Keras SavedModel](chatbot/chat_model/) was **trained only on English**. It classifies English messages resembling the training prompts and returns a canned response for the predicted intent. **Arabic is pattern-only**: it matches against `intents_arabic.json` and returns the response paired with the matched question. A message containing Arabic letters takes the Arabic path. If no match qualifies, the chatbot replies in the detected language instead of guessing. It is an intent demo, not a general assistant or a substitute for professional repair advice.
 
 ## Key Features
 
@@ -34,6 +31,8 @@ python3.10 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
+
+The [Hugging Face Space](https://huggingface.co/spaces/elsayedelmandoh/bilingual-intent-chatbot) is a placeholder and does not run the chatbot. To use the chatbot, run it locally.
 
 Start the web UI and open `http://127.0.0.1:8000`. The development server listens only on the local machine.
 
