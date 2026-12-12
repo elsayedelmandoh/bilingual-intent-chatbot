@@ -1,13 +1,13 @@
 # Bilingual intent chatbot
 
-A 23-second screen capture of the bot answering in English and Arabic: https://youtu.be/vHYOBrlYdu8 (also committed as `docs/media/demo.mp4`).
-
 This is a local chatbot for a small set of service and repair questions. You can run it in a browser or a terminal without API keys, retraining, or downloading a model. The repository also preserves the original review-sentiment experiments.
 
 - [Overview](#overview)
 - [Key Features](#key-features)
 - [Setup](#setup)
 - [Results](#results)
+- [Data](#data)
+- [Licence](#licence)
 - [Contributing](#contributing)
 - [Author](#author)
 
@@ -34,7 +34,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-The [Hugging Face Space](https://huggingface.co/spaces/elsayedelmandoh/bilingual-intent-chatbot) is a placeholder and does not run the chatbot. To use the chatbot, run it locally.
+There is no hosted demo. The [project page on Hugging Face](https://huggingface.co/spaces/elsayedelmandoh/bilingual-intent-chatbot)
+is a static overview of this repository, not a running chatbot; run it locally with the
+commands below.
 
 Start the web UI and open `http://127.0.0.1:8000`. The development server listens only on the local machine.
 
@@ -56,11 +58,49 @@ python -m src.bilingual_chatbot cli --message "كيف أُصلح تسربًا ف
 
 Captured from the running web UI. The prompts were `I need help`, `كيف أُصلح تسربًا في الأنابيب النحاسية؟`, and `What is the capital of Japan?`. The last prompt returned the fallback. This is a sample session, not an accuracy benchmark. The [2023 notebook transcript](docs/media/chat-session-2023-08-22.png) is kept for reference.
 
+The same three messages through the CLI on this checkout, with the versions pinned in
+`requirements.txt` (TensorFlow 2.15.1, Python 3.10):
+
+```
+$ python -m src.bilingual_chatbot cli --message "I need help"
+Tell me how can assist you
+$ python -m src.bilingual_chatbot cli --message "كيف أُصلح تسربًا في الأنابيب النحاسية؟"
+قم بتنظيف المنطقة المتضررة واستخدم شريط الإصلاح الخاص بالأنابيب النحاسية.
+$ python -m src.bilingual_chatbot cli --message "What is the capital of Japan?"
+I don't have a matching answer. Try asking about a service listed in the examples.
+```
+
+The test suite on the same checkout: `12 passed in 4.32s`.
+
 ### Screen recording
 
 [![Watch the 23-second bilingual chatbot demo](docs/media/demo-poster.png)](docs/media/demo.mp4)
 
 [Watch or download the MP4](docs/media/demo.mp4). The recording shows the local browser UI started with `python -m src.bilingual_chatbot web --port 8103`.
+
+## Data
+
+The chatbot needs nothing downloaded: `chatbot/intents.json`, `chatbot/intents_arabic.json`
+and the SavedModel in `chatbot/chat_model/` are all in the repository, and the app reads
+them from there.
+
+The review-sentiment notebooks are the exception. No review dataset ships in this
+repository and the notebooks do not record where theirs came from. `RA.ipynb` and
+`RA_lr.ipynb` read `/data/train_data/train.csv` and `/data/test_data/test.csv`, and the
+bidirectional-LSTM notebook reads `../input/amazonn-reviews/Amazon_review.csv`, the Kaggle
+input path for an Amazon reviews dataset. Their accuracy figures cannot be reproduced from
+this repository alone: you need a labelled review dataset with the same columns, and those
+numbers belong to the dataset they were run on, not to the chatbot.
+
+## Licence
+
+This repository is MIT licensed; see [LICENSE](LICENSE).
+
+The runtime depends on [TensorFlow](https://www.tensorflow.org/) and
+[Keras](https://keras.io/) (Apache-2.0), [Flask](https://flask.palletsprojects.com/)
+(BSD-3-Clause) and [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz) (MIT). The
+`chat_model/` SavedModel was trained here from `intents.json`; the Arabic file is
+hand-written question and reply pairs.
 
 ## Contributing
 
@@ -81,7 +121,8 @@ python -m pytest -q
 | `reviews_analysis/RA_lr.ipynb` | Logistic-regression sentiment notebook |
 | `reviews_analysis/amazon-reviews-bidirectional-lstm.ipynb` | Bidirectional LSTM sentiment notebook |
 
-The sentiment notebooks expect their datasets locally and are separate from the chatbot setup. See the [runtime notes](docs/runtime.md) before changing the model or intent data.
+The sentiment notebooks expect their datasets locally and are separate from the chatbot
+setup. See the [runtime notes](docs/runtime.md) before changing the model or intent data.
 
 ## Author
 
