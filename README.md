@@ -1,4 +1,4 @@
-# elsny3ya
+# Bilingual intent chatbot
 
 Two pieces of NLP work: an intent-based chatbot and a set of review-sentiment notebooks.
 
