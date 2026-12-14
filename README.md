@@ -11,6 +11,10 @@ This is a local chatbot for a small set of service and repair questions. You can
 - [Contributing](#contributing)
 - [Author](#author)
 
+## Demo
+
+Also on YouTube: [Bilingual intent chatbot — a 23-second demo](https://youtu.be/vHYOBrlYdu8).
+
 ## Overview
 
 The [bundled Keras SavedModel](chatbot/chat_model/) was **trained only on English**. It classifies English messages resembling the training prompts and returns a canned response for the predicted intent. **Arabic is pattern-only**: it matches against `intents_arabic.json` and returns the response paired with the matched question. A message containing Arabic letters takes the Arabic path. If no match qualifies, the chatbot replies in the detected language instead of guessing. It is an intent demo, not a general assistant or a substitute for professional repair advice.
