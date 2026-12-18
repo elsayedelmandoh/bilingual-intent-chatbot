@@ -87,7 +87,7 @@ The test suite on the same checkout: `12 passed in 4.32s`.
 
 [Watch or download the MP4](docs/media/demo.mp4). The recording shows the local browser UI started with `python -m src.bilingual_chatbot web --port 8103`.
 
-Kaggle notebook: https://www.kaggle.com/code/elsayedelmandoh/bilingual-intent-bot-routing-english-arabic - the English classifier and the Arabic matching rule scored on held-out prompts, with the app's similarity gate and probability floor applied end to end, run on Kaggle.
+Kaggle notebook: https://www.kaggle.com/code/elsayedelmandoh/bilingual-intent-bot-routing-english-arabic - the gate threshold curve, the classifier on held-out phrasings, and the Arabic matching rule, run on Kaggle.
 
 ## Data
 
